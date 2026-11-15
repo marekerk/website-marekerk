@@ -8,5 +8,5 @@ items:
   - title: "1733"
     text: Het orgel verhuist naar de Marekerk. Het bovendeel van het Garrelsorgel is afkomstig uit het koor van de Leidse Pieterskerk.
   - title: "1735"
-    text: Het orgel wordt vergroot door orgelbouwer Rudolph Garrels.
+    text: Het orgel wordt vergroot door orgelbouwer Rudolph Garrels. Test 2
 ---
