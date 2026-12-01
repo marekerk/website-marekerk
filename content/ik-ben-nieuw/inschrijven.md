@@ -5,4 +5,4 @@ buttons:
     link: /onze-gemeente/
 ---
 
-Wil je lid worden van de Marekerk? Vul dan het [inschrijfformulier](#inschrijfformulier) in.
+Wil je lid worden van de Marekerk? Vul dan het inschrijfformulier in.

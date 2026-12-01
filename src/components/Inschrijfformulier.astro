@@ -2,7 +2,8 @@
 /**
  * Inschrijfformulier (Ik ben nieuw). Bij verzenden opent het mailprogramma van de bezoeker
  * met een kant-en-klare e-mail aan INSCHRIJVEN_EMAIL, onderwerp "Aanmelden", en de ingevulde
- * gegevens in de tekst. De bezoeker drukt daar zelf op Verzenden.
+ * gegevens in de tekst. De bezoeker drukt daar zelf op Verzenden. Geen e-mailveld: de mail komt
+ * altijd van het eigen adres van de bezoeker, dus dat staat al in het Van-veld.
  *
  * Zonder JavaScript valt het terug op een gewone mailto-link met alleen het onderwerp.
  */
@@ -17,26 +18,19 @@ const mailto = `mailto:${INSCHRIJVEN_EMAIL}?subject=${encodeURIComponent(onderwe
     <input id="ib-naam" name="Naam" type="text" autocomplete="name" required>
   </div>
   <div class="formulier-veld">
-    <label for="ib-email">E-mailadres</label>
-    <input id="ib-email" name="E-mailadres" type="email" autocomplete="email" required>
-  </div>
-  <div class="formulier-veld">
     <label for="ib-telefoon">Telefoonnummer <span class="formulier-optioneel">(optioneel)</span></label>
     <input id="ib-telefoon" name="Telefoonnummer" type="tel" autocomplete="tel">
   </div>
   <div class="formulier-veld">
     <label for="ib-bericht">Bericht <span class="formulier-optioneel">(optioneel)</span></label>
-    <textarea id="ib-bericht" name="Bericht" rows="5" placeholder="Bijvoorbeeld je adres, of iets wat je ons wilt vertellen"></textarea>
+    <textarea id="ib-bericht" name="Bericht" rows="5"></textarea>
   </div>
 
   <button type="submit" class="btn btn-primary formulier-knop">Verstuur aanmelding</button>
-  <p class="formulier-status" role="status" aria-live="polite" hidden></p>
-  <p class="formulier-optioneel" style="margin: 0; font-size: 15px">Je mailprogramma opent met een ingevulde e-mail aan <a href={mailto}>{INSCHRIJVEN_EMAIL}</a>. Druk daar op Verzenden.</p>
 </form>
 
 <script>
   const form = document.querySelector<HTMLFormElement>('#inschrijfformulier');
-  const status = form?.querySelector<HTMLElement>('.formulier-status');
 
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -45,9 +39,5 @@ const mailto = `mailto:${INSCHRIJVEN_EMAIL}?subject=${encodeURIComponent(onderwe
     const body = `Ik wil me graag aanmelden bij de Marekerk.\n\n${regels.join('\n')}\n`;
     const url = `mailto:${form.dataset.email}?subject=${encodeURIComponent(form.dataset.onderwerp ?? '')}&body=${encodeURIComponent(body)}`;
     window.location.href = url;
-    if (status) {
-      status.textContent = 'Je mailprogramma wordt geopend met je aanmelding. Vergeet niet op Verzenden te drukken.';
-      status.hidden = false;
-    }
   });
 </script>

@@ -855,9 +855,3 @@ html:not(.js) .js-only {
   font-weight: 700;
   cursor: pointer;
 }
-.formulier-status {
-  margin: 0;
-  padding: 12px 16px;
-  background: var(--navy-10);
-  border-left: 3px solid var(--goud);
-}
