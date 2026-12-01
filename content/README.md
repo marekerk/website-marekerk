@@ -13,6 +13,7 @@ onze-gemeente/   /onze-gemeente/  + activiteiten/, muziek/, vieringen/
 ik-ben-nieuw/    /ik-ben-nieuw/
 gebouw/          /gebouw/
 geven/           /geven/          + contact/
+alphacursus/     /alphacursus/   (niet in het menu; links vanaf Welkom en Kerkdiensten)
 404/             pagina niet gevonden
 ```
 
@@ -52,8 +53,9 @@ Velden in het kopblok (tussen de `---`):
 
 ## Afspraken
 
-- **Links naar eigen pagina's alleen in `buttons` of `items`**, met een schuine streep ervoor: `/kerkdiensten/`. In de lopende tekst alleen `mailto:`, `tel:`, `#anker` of volledige adressen (`https://…`). Anders werkt de link niet op de testomgeving.
-- Sommige secties verdelen de alinea's over twee kolommen: Alphacursus op Kerkdiensten (laatste alinea in het kader met de knop), Belijdenis doen (eerste alinea links) en Welkom op Ik ben nieuw (eerste alinea groter). Houd daar de volgorde van de alinea's aan.
+- **Links naar eigen pagina's** altijd met een schuine streep ervoor en erachter: `/kerkdiensten/`, `/alphacursus/`, `/kerkdiensten/#alpha`. Dat mag in `buttons`, `items` én in de lopende tekst (`[alphacursus](/alphacursus/)`).
+- Sommige secties verdelen de alinea's over twee kolommen: Zo ziet de Alphacursus eruit op de Alphacursus-pagina (laatste alinea in het kader met de knop), Belijdenis doen (eerste alinea links) en Welkom op Ik ben nieuw (eerste alinea groter). Houd daar de volgorde van de alinea's aan.
+- Eén tekst op twee plekken: `onze-gemeente/muziek/3-concerten.md` staat op Onze gemeente (Muziek) én op Gebouw (Concerten); `kerkdiensten/alphacursus.md` is de korte versie op Welkom en Kerkdiensten.
 - Tekst tussen `[ ]` zonder link erachter is een plaatshouder en komt zo op de site; vervang hem zodra de tekst bekend is.
 - Waarden met alleen cijfers of met een `:` erin tussen aanhalingstekens zetten: `title: "10.00"`.
 - YouTube en Kerkomroep staan nog als `#youtube` / `#kerkomroep` in de tekst; vervang die ook in `src/lib/links.ts` (footer) als de echte adressen bekend zijn.

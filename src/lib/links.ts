@@ -18,3 +18,6 @@ export const CONTACT = {
   telefoon: '071-8870207',
   telefoonHref: 'tel:0718870207',
 } as const;
+
+/** Ontvanger van het inschrijfformulier op Ik ben nieuw (onderwerp "Aanmelden"). */
+export const INSCHRIJVEN_EMAIL = 'marekerk@gmail.com';

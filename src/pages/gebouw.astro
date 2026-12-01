@@ -21,6 +21,8 @@ const organ = await block('gebouw/orgel');
 const art = await block('gebouw/kunst');
 const visit = await block('gebouw/bezoeken');
 const rent = await block('gebouw/huren');
+// Zelfde tekst als de kaart "Concerten in de kerk" op Onze gemeente (één bestand, twee plekken)
+const concerts = await block('onze-gemeente/muziek/3-concerten');
 
 // Highlighted (navy) module per list, as in the design
 const navyYear = 1;
@@ -49,6 +51,7 @@ const navyTime = 0;
     { href: '#orgel', label: 'Orgel' },
     { href: '#kunst', label: 'Kunst in de kerk' },
     { href: '#bezoeken', label: 'Bezoeken' },
+    { href: '#concerten', label: 'Concerten' },
     { href: '#huren', label: 'Huren' },
   ]} />
 
@@ -98,10 +101,20 @@ const navyTime = 0;
     </div>
   </section>
 
+  <section id="concerten" aria-labelledby="concerten-kop" class="container section">
+    <div style="background: #09283F; color: #FFFFFF; position: relative; overflow: hidden; padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px 48px; align-items: end">
+      <SectionHead number={5} id="concerten-kop" tone="goud">{concerts.data.title}</SectionHead>
+      <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+        <Prose block={concerts} tone="light" />
+        {concerts.data.buttons.map((b) => <a href={href(b.link)} class="link-licht" style="font-weight: 700; min-height: 44px; display: inline-flex; align-items: center">{b.text}</a>)}
+      </div>
+    </div>
+  </section>
+
   <section id="huren" aria-labelledby="huren-kop" class="container section section-end" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: start">
     <Image src={koepelBuiten} width={1280} widths={halfWidths} sizes={halfSizes} alt="De koepel van de Marekerk met lantaarn en klok" style="width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block" />
     <div style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #09283F; padding-top: 20px">
-      <SectionHead number={5} id="huren-kop">{rent.data.title}</SectionHead>
+      <SectionHead number={6} id="huren-kop">{rent.data.title}</SectionHead>
       <Prose block={rent} />
       {rent.data.buttons.map((b) => <a href={href(b.link)} class="btn btn-primary" style="align-self: flex-start">{b.text}</a>)}
     </div>

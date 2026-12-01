@@ -808,3 +808,56 @@ html:not(.js) .js-only {
 .prose-light ul li::before {
   background: var(--goud);
 }
+
+/* ---------- Formulier (inschrijven op Ik ben nieuw) ---------- */
+.formulier {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 34em;
+  scroll-margin-top: 96px;
+}
+.formulier-veld {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.formulier-veld label {
+  font-weight: 700;
+}
+.formulier-optioneel {
+  font-weight: 400;
+  color: var(--inkt-2);
+}
+.formulier input,
+.formulier textarea {
+  font: inherit;
+  color: var(--inkt);
+  background: var(--wit);
+  border: 1.5px solid var(--lijn);
+  border-radius: 0;
+  padding: 10px 12px;
+  min-height: 48px;
+  box-sizing: border-box;
+  width: 100%;
+}
+.formulier textarea {
+  resize: vertical;
+}
+.formulier input:hover,
+.formulier textarea:hover {
+  border-color: var(--inkt-2);
+}
+.formulier-knop {
+  align-self: flex-start;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.formulier-status {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--navy-10);
+  border-left: 3px solid var(--goud);
+}

@@ -109,16 +109,11 @@ const halfSizes = '(min-width: 1000px) 576px, 100vw';
       <Image src={preekstoel} width={1280} widths={halfWidths} sizes={halfSizes} alt="De preekstoel uit 1649 met klankbord" style="width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block" />
     </div>
 
-    {/* Laatste alinea ("Heb je interesse?") met de knop in het kader rechts */}
-    <div id="alphacursus" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: start">
-      <div style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #09283F; padding-top: 20px">
-        <h2 id="alphacursus-kop" style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05">{alphaCourse.data.title}</h2>
-        <Prose block={alphaCourse} to={-1} />
-      </div>
-      <div style="background: #FFFFFF; border: 1px solid #D9DEE3; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
-        <Prose block={alphaCourse} from={-1} />
-        {alphaCourse.data.buttons.map((b) => <a href={href(b.link)} class="btn btn-primary">{b.text}</a>)}
-      </div>
+    {/* Korte versie; de volledige tekst staat op /alphacursus/ */}
+    <div id="alphacursus" style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #09283F; padding-top: 20px">
+      <h2 id="alphacursus-kop" style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05">{alphaCourse.data.title}</h2>
+      <Prose block={alphaCourse} measure="40em" />
+      {alphaCourse.data.buttons.map((b) => <a href={href(b.link)} class="btn btn-primary" style="align-self: flex-start">{b.text}</a>)}
     </div>
   </section>
 </Base>

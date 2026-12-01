@@ -1,0 +1,62 @@
+---
+/**
+ * Alphacursus: eigen pagina (eigen URL voor zoekmachines), niet in het hoofdmenu.
+ * Links ernaartoe staan op Welkom, Kerkdiensten (sectie Alphacursus en "Kennismaken met het christelijk geloof?").
+ */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Prose from '../components/Prose.astro';
+import { href } from '../lib/url';
+import { block } from '../lib/content';
+import kerkzaal from '../assets/photos/kerkzaal.jpg';
+
+const hero = await block('alphacursus/hero');
+const course = await block('alphacursus/cursus');
+const alphaServices = await block('kerkdiensten/alphadiensten');
+
+const halfWidths = [480, 720, 960, 1280];
+const halfSizes = '(min-width: 1000px) 576px, 100vw';
+---
+<Base
+  title={hero.data.metaTitle ?? hero.data.title!}
+  description={hero.data.description}
+  current="kerkdiensten"
+  photos={['kerkzaal']}
+>
+  <section aria-labelledby="titel" class="container section" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: end">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <nav aria-label="Kruimelpad" style="font-size: 14px; color: #4A5866"><a href={href('/')} style="color: #4A5866">Welkom</a> <span aria-hidden="true">/</span> <a href={href('/kerkdiensten/')} style="color: #4A5866">Kerkdiensten</a> <span aria-hidden="true">/</span> Alphacursus</nav>
+      <h1 id="titel" class="h1">{hero.data.title}</h1>
+      <Prose block={hero} size={20} lineHeight={1.5} measure="28em" />
+    </div>
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+      <Image src={kerkzaal} width={1280} widths={halfWidths} sizes={halfSizes} loading="eager" fetchpriority="high" alt="De kerkzaal met zuilen, galerij en banken" style="width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block" />
+      {hero.data.caption && <figcaption style="font-size: 14px; color: #4A5866">{hero.data.caption}</figcaption>}
+    </figure>
+  </section>
+
+  {/* Laatste alinea ("Heb je interesse?") met de knop in het kader rechts */}
+  <section aria-labelledby="cursus-kop" class="container section" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: start">
+    <div style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #09283F; padding-top: 20px">
+      <h2 id="cursus-kop" style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05">{course.data.title}</h2>
+      <Prose block={course} to={-1} />
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #D9DEE3; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+      <Prose block={course} from={-1} />
+      {course.data.buttons.map((b) => <a href={href(b.link)} class="btn btn-primary">{b.text}</a>)}
+    </div>
+  </section>
+
+  <section aria-labelledby="alphadiensten-kop" class="container section section-end">
+    <div style="background: #E6EBF0; padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px 48px; align-items: start">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        {alphaServices.data.label && <span class="label">{alphaServices.data.label}</span>}
+        <h2 id="alphadiensten-kop" style="margin: 0; font-size: 32px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em">{alphaServices.data.title}</h2>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+        <Prose block={alphaServices} to={1} />
+        <a href={href('/kerkdiensten/#alpha')} class="btn btn-outline">Meer over de Alphadiensten</a>
+      </div>
+    </div>
+  </section>
+</Base>

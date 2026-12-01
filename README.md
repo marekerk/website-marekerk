@@ -1,6 +1,6 @@
 # Marekerk website
 
-De website van de Marekerk-gemeente in Leiden (Protestantse Gemeente Leiden). Statische site in [Astro](https://astro.build), gehost op GitHub Pages.
+De website van de Marekerk-gemeente in Leiden (Protestantse Kerk Leiden). Statische site in [Astro](https://astro.build), gehost op GitHub Pages.
 
 De goedgekeurde ontwerpen staan in [`design/`](design/README.md). Die zijn de visuele waarheid: pagina's zien er pixel-voor-pixel hetzelfde uit en de teksten komen daar letterlijk uit.
 

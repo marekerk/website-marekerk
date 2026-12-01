@@ -4,6 +4,7 @@ import OctDate from '../components/OctDate.astro';
 import Placeholder from '../components/Placeholder.astro';
 import Patroon from '../components/Patroon.astro';
 import Prose from '../components/Prose.astro';
+import Inschrijfformulier from '../components/Inschrijfformulier.astro';
 import { href } from '../lib/url';
 import { block } from '../lib/content';
 
@@ -59,11 +60,14 @@ const signUp = await block('ik-ben-nieuw/inschrijven');
     </div>
   </section>
 
-  <section aria-labelledby="inschrijven" class="container section section-end">
+  <section aria-labelledby="inschrijven" class="container section section-end" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: start">
     <div style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #09283F; padding-top: 20px">
       <h2 id="inschrijven" style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05">{signUp.data.title}</h2>
       <Prose block={signUp} measure="40em" />
       {signUp.data.buttons.map((b) => <a href={href(b.link)} class="btn btn-outline" style="align-self: flex-start">{b.text}</a>)}
+    </div>
+    <div style="border-top: 1px solid #09283F; padding-top: 20px">
+      <Inschrijfformulier />
     </div>
   </section>
 </Base>
