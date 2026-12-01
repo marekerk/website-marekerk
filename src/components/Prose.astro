@@ -10,7 +10,7 @@
  *                                                  (body split over two columns: paragraphs 1–3 and the rest)
  */
 import { render } from 'astro:content';
-import { bodyParts, type Block } from '../lib/content';
+import { bodyHtml, bodyParts, type Block } from '../lib/content';
 
 interface Props {
   block: Block;
@@ -34,4 +34,4 @@ const vars = [
 ---
 <div class:list={['prose', `prose-${tone}`]} style={vars || undefined}>{sliced
   ? <Fragment set:html={bodyParts(block).slice(from, to).join('\n')} />
-  : <Content />}</div>
+  : block.rendered?.html ? <Fragment set:html={bodyHtml(block)} /> : <Content />}</div>
